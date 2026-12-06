@@ -9,7 +9,7 @@
 //   SSH_HOST=100.81.0.11 SSH_USER=me SSH_PASSWORD=... node demo/node.mjs
 //
 // For the tailnet variant, wrap a TailscaleTcpStream from
-// @unkernel/tailscale/tcp instead of the net.Socket below — connectSshRust()
+// @image72/tailscale/tcp instead of the net.Socket below — connectSshRust()
 // only needs a byte stream, it does not care where it comes from.
 
 import { connect } from "node:net";

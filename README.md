@@ -1,4 +1,4 @@
-# @unkernel/tailscale
+# @image72/tailscale
 
 A Tailscale node in pure JS, extracted from [unkernel](https://github.com/pithings/unkernel).
 **Packet-level, relay-only, tiny** — built for browsers, but also runs
@@ -31,7 +31,7 @@ needs.
 
 ## Runtime support
 
-`@unkernel/tailscale` runs directly in both environments, with no Node-only
+`@image72/tailscale` runs directly in both environments, with no Node-only
 built-ins, native addons, Go runtime or wasm blob:
 
 | Runtime | Minimum | Notes |
@@ -40,13 +40,13 @@ built-ins, native addons, Go runtime or wasm blob:
 | Node.js | **24 or newer (minimum v24)** | Same Web-standard globals; used by the unit tests and CLI tools |
 
 The browser demo in `demo/` is browser-only because it uses DOM and WTerm, but
-the `@unkernel/tailscale` package itself has no DOM dependency and imports the
+the `@image72/tailscale` package itself has no DOM dependency and imports the
 same way in a browser bundle and in Node.js 24+.
 
 ## Install
 
 ```sh
-npm install @unkernel/tailscale
+npm install @image72/tailscale
 ```
 
 For SSH over the tunnel, install the separate `ssh-rs` engine directly from
@@ -60,7 +60,7 @@ versions. TypeScript source is shipped and consumed directly
 ## Usage
 
 ```ts
-import { TailscaleClient } from "@unkernel/tailscale";
+import { TailscaleClient } from "@image72/tailscale";
 
 const ts = new TailscaleClient({
   hostname: "my-node",
@@ -85,16 +85,16 @@ region selection, and errors. See `src/client.ts` for the full surface.
 Install the Tailscale client, the SSH engine from GitHub and a terminal:
 
 ```sh
-npm install @unkernel/tailscale github:image72/ssh-rs @wterm/dom
+npm install @image72/tailscale github:image72/ssh-rs @wterm/dom
 ```
 
 `ssh-rs` is imported as `ssh-rs`; the GitHub source only changes where npm
 installs it from. The bundler must copy or emit `ssh_bg.wasm` next to the page.
 
 ```ts
-import { TailscaleClient } from "@unkernel/tailscale";
-import { TailscaleTcpStream } from "@unkernel/tailscale/tcp";
-import { parseIPv4, parseTCP } from "@unkernel/tailscale/packet";
+import { TailscaleClient } from "@image72/tailscale";
+import { TailscaleTcpStream } from "@image72/tailscale/tcp";
+import { parseIPv4, parseTCP } from "@image72/tailscale/packet";
 import { WTerm } from "@wterm/dom";
 import "@wterm/dom/css";
 import { connectSshRust } from "ssh-rs";
@@ -165,8 +165,8 @@ and an SSH terminal) lives in `demo/`. It is a real browser app: no Node APIs.
 The page bundles to ~583 KB; SSH is Rust's `russh` compiled to wasm with
 `wasm-bindgen` (1.85 MB, Brotli 395 KB), served with `Content-Encoding` by
 `demo/serve.mjs`. The demo consumes four package entry points:
-`@unkernel/tailscale` for the client, `@unkernel/tailscale/packet` for IPv4 /
-ICMP / TCP helpers, `@unkernel/tailscale/tcp` for the TCP byte stream, and
+`@image72/tailscale` for the client, `@image72/tailscale/packet` for IPv4 /
+ICMP / TCP helpers, `@image72/tailscale/tcp` for the TCP byte stream, and
 `ssh-rs` (<https://github.com/image72/ssh-rs>) for the Rust SSH engine.
 
 ```sh
@@ -196,7 +196,7 @@ through the tunnel, reply matched inside the client); the raw packet path it
 wraps is `sendPacket` + `onPacket`, the same one a guest network stack uses.
 
 Click **ssh** on a peer to open a terminal. The demo carries TCP over the
-tunnel (`@unkernel/tailscale/tcp`) and hands it to the Rust SSH engine
+tunnel (`@image72/tailscale/tcp`) and hands it to the Rust SSH engine
 (`ssh-rs`, built from the engine's own repository) as a byte stream;
 authentication supports a password, a pasted private key and an optional key
 passphrase. The SSH

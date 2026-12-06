@@ -1,6 +1,6 @@
 # Tailscale browser demo
 
-A single-page demo of `@unkernel/tailscale`: log in, list the tailnet,
+A single-page demo of `@image72/tailscale`: log in, list the tailnet,
 ping peers with ICMP through the tunnel, and open an SSH shell in the
 browser. Also ships a headless Node SSH demo (`test-node.mjs`).
 

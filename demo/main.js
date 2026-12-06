@@ -4,9 +4,9 @@
 // Browser demo for the Tailscale client: log in, list the tailnet, ping peers,
 // and open an SSH shell over a Tailscale TCP stream. The page is rendered by
 // Alpine; all packet, TCP, and terminal objects live outside Alpine's scope.
-import { TailscaleClient } from "@unkernel/tailscale";
-import { TailscaleTcpStream } from "@unkernel/tailscale/tcp";
-import { parseIPv4, parseTCP } from "@unkernel/tailscale/packet";
+import { TailscaleClient } from "@image72/tailscale";
+import { TailscaleTcpStream } from "@image72/tailscale/tcp";
+import { parseIPv4, parseTCP } from "@image72/tailscale/packet";
 import { WTerm } from "@wterm/dom";
 import "@wterm/dom/css";
 import { connectSshRust } from "ssh-rs";
@@ -385,7 +385,7 @@ async function ensureTerm() {
 /**
  * Select a peer and open the native SSH dialog.
  *
- * @param {import("@unkernel/tailscale").TailscalePeerStatus} peer
+ * @param {import("@image72/tailscale").TailscalePeerStatus} peer
  * @returns {Promise<void>}
  */
 async function openSshPanel(peer) {

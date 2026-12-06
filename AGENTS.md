@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`@unkernel/tailscale` — a Tailscale node in pure JS, extracted from unkernel's
+`@image72/tailscale` — a Tailscale node in pure JS, extracted from unkernel's
 `js/core/tailscale/`. Packet-level, relay-only (DERP over WebSockets), zero
 dependencies.
 
@@ -22,15 +22,15 @@ dependencies.
 | `src/guest.ts` | putting the node's address into a guest OS (unkernel-specific; keep behind `GuestExec`). |
 | `src/types.ts` | `NetTunnel` / `NetTunnelConfig` / `TailscaleSpec` — the host-facing abstractions (decoupled from unkernel). |
 | `src/bytes.ts` | byte helpers. |
-| `src/packet.ts` | IPv4 / ICMP / TCP packet helpers exposed as `@unkernel/tailscale/packet`. |
-| `src/tcp-stream.ts` | `TailscaleTcpStream`, one TCP connection over the packet interface, exposed as `@unkernel/tailscale/tcp`. |
-| `demo/` | Browser page: login, peers, ICMP ping, and SSH. It imports `@unkernel/tailscale`, `@unkernel/tailscale/packet`, `@unkernel/tailscale/tcp` and `ssh-rs`. |
+| `src/packet.ts` | IPv4 / ICMP / TCP packet helpers exposed as `@image72/tailscale/packet`. |
+| `src/tcp-stream.ts` | `TailscaleTcpStream`, one TCP connection over the packet interface, exposed as `@image72/tailscale/tcp`. |
+| `demo/` | Browser page: login, peers, ICMP ping, and SSH. It imports `@image72/tailscale`, `@image72/tailscale/packet`, `@image72/tailscale/tcp` and `ssh-rs`. |
 
 ## Invariants
 
 - **No new runtime dependencies.** The point of this package is zero-dep pure
   JS. Dev-only tooling is fine; nothing may land in `dependencies`. This
-  applies to `@unkernel/tailscale`; `ssh-rs` (dev dependency, installed from
+  applies to `@image72/tailscale`; `ssh-rs` (dev dependency, installed from
   <https://github.com/image72/ssh-rs>) owns its Rust/wasm dependencies.
 - **Relay-only.** Do not add UDP/direct paths; browsers have no UDP and that
   constraint shapes the whole design (DERP over WebSocket).
