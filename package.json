@@ -1,6 +1,13 @@
 {
   "name": "@unkernel/tailscale",
   "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/image72/tailscale.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "description": "A Tailscale node in pure JS: WireGuard + control + DERP, relay-only over WebSockets, packet-level. For browsers, Node and any V8 isolate.",
   "license": "MIT",
   "type": "module",
