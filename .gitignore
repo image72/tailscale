@@ -1,0 +1,7 @@
+node_modules/
+dist/
+demo/dist/
+packages/ssh-rs/rust/target/
+packages/ssh-rs/dist/
+*.log
+.DS_Store
