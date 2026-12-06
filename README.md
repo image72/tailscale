@@ -46,8 +46,18 @@ same way in a browser bundle and in Node.js 24+.
 ## Install
 
 ```sh
-npm install @image72/tailscale
+npm install @image72/tailscale --registry=https://npm.pkg.github.com
 ```
+
+GitHub Packages serves this package under the `@image72` scope. Add a
+`.npmrc` in your project:
+
+```
+@image72:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
+```
+
+The token needs the `read:packages` scope.
 
 For SSH over the tunnel, install the separate `ssh-rs` engine directly from
 GitHub: `github:image72/ssh-rs` (see [Browser demo](#browser-demo) for the
